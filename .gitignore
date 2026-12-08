@@ -1,0 +1,22 @@
+# KiCad backups, locks, caches and local UI state
+*-backups/
+*.lck
+~*
+_autosave-*
+fp-info-cache
+*.kicad_prl
+*.bak
+*-bak
+.versions/
+\#auto_saved_files#
+
+# Generated / local-only output
+production/
+*.step
+!libs/**/*.step
+spice/
+*.jpg
+__pycache__/
+
+# Fabrication Toolkit plugin settings (replaced by jlcpcb/make_jlcpcb.py)
+fabrication-toolkit-options.json

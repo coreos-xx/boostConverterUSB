@@ -1,0 +1,6 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Library")(type "KiCad")(uri "${KIPRJMOD}/libs/easyeda/easyeda.pretty/Library.pretty")(options "")(descr ""))
+  (lib (name "SOP_LT8364")(type "KiCad")(uri "${KIPRJMOD}/libs/SOP_LT8364.pretty")(options "")(descr ""))
+  (lib (name "jlcpcb")(type "KiCad")(uri "${KIPRJMOD}/libs/jlcpcb.pretty")(options "")(descr ""))
+)
