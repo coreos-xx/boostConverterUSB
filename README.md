@@ -4,7 +4,7 @@ A small USB-powered 5 V → 12 V boost converter based on the Analog Devices **L
 
 A shorter variant with a pin-header input instead of the USB plug is at https://github.com/coreos-xx/boostConverter.
 
-- **Input:** 5 V from a USB-A plug (J1), protected by a 2 A PPTC fuse (F1) and an LC input filter.
+- **Input:** 5 V from a USB-A plug (J1), protected by a 1.5 A resettable (PPTC) fuse (F1) and an LC input filter.
 - **Output:** ≈12 V on J2 (2-pin, 2.00 mm header, marked `+ -`). The output is set by R1/R2: 1.6 V × (1 + 1 MΩ / 154 kΩ) ≈ 12.0 V. It is filtered through a ferrite bead (FB1).
 - **Mode jumper (JP1):** a 3-pad solder jumper on the LT8364 SYNC/MODE pin. As delivered, pads 1–2 are bridged, which ties SYNC/MODE to GND through 100 kΩ (R8). To tie it to INTVCC instead, cut that bridge and solder pads 2–3.
 - **Board:** about 40 × 15 mm, 2 layers. All parts are SMD on the top side except the output header.

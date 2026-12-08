@@ -35,7 +35,7 @@ LCSC = {
     "C14": "C1604",      # 2.2nF 0603
     "C15": "C21120",     # 220nF 0603
     "D1": "C209346",     # DFLS260-7
-    "F1": "C41367223",   # 2A PPTC 1206
+    "F1": "C883133",     # BHFUSE BSMD1206-150-16V: resettable (PPTC), 1.5A hold / 3A trip, 1206
     "FB1": "C139168",    # ferrite bead 0805
     "J1": "C2681564",    # USB-A plug, SMD
     "L1": "C39846861",   # 10uH
@@ -46,6 +46,11 @@ LCSC = {
     "R5": "C2960862",    # 22.1k
     "R8": "C25803",      # 100k
     "U1": "C673783",     # LT8364EMSE#TRPBF
+}
+
+# BOM comment text where the fitted part differs from the value in the schematic/PCB.
+BOM_COMMENT = {
+    "F1": "1.5A PPTC 16V",  # schematic value is still "2A PPTC"
 }
 
 LAYERS = "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
@@ -105,7 +110,7 @@ def main():
 
     groups = OrderedDict()
     for r in rows:
-        key = (r["Val"], r["Package"], LCSC[r["Ref"]])
+        key = (BOM_COMMENT.get(r["Ref"], r["Val"]), r["Package"], LCSC[r["Ref"]])
         groups.setdefault(key, []).append(r["Ref"])
     with open(out_bom, "w", newline="") as fh:
         w = csv.writer(fh)
